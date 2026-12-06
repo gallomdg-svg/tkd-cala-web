@@ -46,12 +46,12 @@ export default function RegaloPage() {
         <div className="grid md:grid-cols-5 gap-8 items-center">
           <div className="md:col-span-2">
             <Image
-              src="/logos/sergio-cala.jpeg"
+              src="/images/sergio-regalo.jpg"
               alt="Sergio Cala"
-              width={559}
-              height={665}
+              width={600}
+              height={432}
               priority
-              className="rounded-2xl shadow-md w-full max-w-[260px] mx-auto h-auto"
+              className="rounded-2xl shadow-md w-full max-w-[320px] mx-auto h-auto"
             />
           </div>
           <div className="md:col-span-3 text-center md:text-left space-y-4">
