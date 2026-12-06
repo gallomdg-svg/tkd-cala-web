@@ -12,6 +12,11 @@ type Resumen = {
   alias: string;
 };
 
+const CEL = "11-3628-1384";
+const WA =
+  "https://wa.me/5491136281384?text=" +
+  encodeURIComponent("Hola Mariano, te escribo por el regalo sorpresa para Sergio 🥋");
+
 const fmt = (n: number) => "$" + Number(n || 0).toLocaleString("es-AR");
 
 export default function RegaloPage() {
@@ -55,6 +60,9 @@ export default function RegaloPage() {
             />
           </div>
           <div className="md:col-span-3 text-center md:text-left space-y-4">
+            <p className="inline-block px-3 py-1 rounded-full bg-red-600 text-white text-sm font-semibold">
+              🤫 Regalo sorpresa
+            </p>
             <p className="text-sm font-semibold tracking-widest uppercase text-red-600">
               Entre todos los alumnos
             </p>
@@ -65,7 +73,7 @@ export default function RegaloPage() {
               Todo el año nos enseñó, nos corrigió y nos empujó a dar un poco más.
               Le queremos devolver algo de eso con un regalo de todos, que le
               vamos a entregar en la <strong>fiesta de fin de año</strong>.
-              ¡Sumate!
+              Es una <strong>sorpresa</strong>, así que no le cuentes nada. ¡Sumate!
             </p>
           </div>
         </div>
@@ -152,7 +160,13 @@ export default function RegaloPage() {
             </li>
             <li className="flex gap-4">
               <span className="shrink-0 w-8 h-8 rounded-full bg-red-600 text-white grid place-items-center font-bold">2</span>
-              <div>Si transferiste, avisale a Mariano así queda registrado.</div>
+              <div>
+                Si transferiste, avisale a Mariano al{" "}
+                <a href={WA} target="_blank" rel="noopener noreferrer" className="text-red-600 font-semibold hover:underline">
+                  {CEL}
+                </a>{" "}
+                así queda registrado.
+              </div>
             </li>
             <li className="flex gap-4">
               <span className="shrink-0 w-8 h-8 rounded-full bg-red-600 text-white grid place-items-center font-bold">3</span>
@@ -161,13 +175,30 @@ export default function RegaloPage() {
           </ol>
         </div>
 
+        <div className="rounded-2xl border shadow-sm p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div>
+            <h2 className="text-xl font-semibold text-red-700">¿Dudas o consultas?</h2>
+            <p className="text-gray-700 mt-1">
+              Escribile o llamalo a <strong>Mariano Gramuglia</strong> al <strong>{CEL}</strong>.
+            </p>
+          </div>
+          <a
+            href={WA}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 px-5 py-2.5 rounded-full bg-green-600 text-white font-medium hover:bg-green-700 transition-colors"
+          >
+            Escribir por WhatsApp
+          </a>
+        </div>
+
         <div className="text-center space-y-2">
           <p className="italic text-gray-500">
             Cortesía, integridad, perseverancia, autocontrol y espíritu indomable.
             <br />Y también gratitud. 🥋
           </p>
           <p className="text-sm text-gray-400">
-            Los aportes son anónimos: acá solo se ve el total. ¡Y es sorpresa, no le cuentes al profe!
+            Los aportes son anónimos: acá solo se ve el total. 🤫 ¡Shhh! Que el profe no se entere.
           </p>
         </div>
       </div>
