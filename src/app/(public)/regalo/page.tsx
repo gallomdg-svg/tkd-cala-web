@@ -48,10 +48,10 @@ export default function RegaloPage() {
             <Image
               src="/images/sergio-regalo.jpg"
               alt="Sergio Cala"
-              width={600}
-              height={432}
+              width={417}
+              height={522}
               priority
-              className="rounded-2xl shadow-md w-full max-w-[320px] mx-auto h-auto"
+              className="rounded-2xl shadow-md w-full max-w-[280px] mx-auto h-auto"
             />
           </div>
           <div className="md:col-span-3 text-center md:text-left space-y-4">
