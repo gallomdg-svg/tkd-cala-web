@@ -175,8 +175,20 @@ export default function RegaloPage() {
           </ol>
         </div>
 
-        <div className="rounded-2xl border shadow-sm p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div>
+        <div className="rounded-2xl border shadow-sm p-6 flex flex-col sm:flex-row items-center justify-between gap-5 text-center sm:text-left">
+          <figure className="shrink-0 flex flex-col items-center">
+            <Image
+              src="/images/mariano-regalo.jpg"
+              alt="Mariano Gramuglia"
+              width={240}
+              height={240}
+              className="w-28 h-28 rounded-full object-cover shadow-md ring-4 ring-red-100 -rotate-3"
+            />
+            <figcaption className="mt-2 text-xs text-gray-500 italic max-w-[9rem] text-center">
+              Para los que no me conocen: este soy yo 👋
+            </figcaption>
+          </figure>
+          <div className="flex-1">
             <h2 className="text-xl font-semibold text-red-700">¿Dudas o consultas?</h2>
             <p className="text-gray-700 mt-1">
               Escribile o llamalo a <strong>Mariano Gramuglia</strong> al <strong>{CEL}</strong>.
