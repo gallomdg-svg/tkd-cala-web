@@ -1,0 +1,162 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { supabaseClient } from "@/lib/supabase/client";
+
+type Resumen = {
+  total: number;
+  cantidad: number;
+  cuota: number;
+  meta: number;
+  alias: string;
+};
+
+const fmt = (n: number) => "$" + Number(n || 0).toLocaleString("es-AR");
+
+export default function RegaloPage() {
+  const [d, setD] = useState<Resumen | null>(null);
+  const [error, setError] = useState(false);
+  const [copiado, setCopiado] = useState(false);
+  const [barra, setBarra] = useState(0);
+
+  useEffect(() => {
+    supabaseClient.rpc("regalo_resumen").then(({ data, error }) => {
+      if (error || !data) return setError(true);
+      const r = data as Resumen;
+      setD(r);
+      if (r.meta > 0) setTimeout(() => setBarra(Math.min(100, Math.round((r.total * 100) / r.meta))), 100);
+    });
+  }, []);
+
+  const copiar = async () => {
+    if (!d?.alias) return;
+    try {
+      await navigator.clipboard.writeText(d.alias);
+      setCopiado(true);
+    } catch {}
+  };
+
+  const cuota = d?.cuota ?? 8000;
+
+  return (
+    <section className="bg-white text-gray-800">
+      <div className="max-w-3xl mx-auto px-6 py-12 space-y-10">
+        {/* Encabezado */}
+        <div className="grid md:grid-cols-5 gap-8 items-center">
+          <div className="md:col-span-2">
+            <Image
+              src="/logos/sergio-cala.jpeg"
+              alt="Sergio Cala"
+              width={559}
+              height={665}
+              priority
+              className="rounded-2xl shadow-md w-full max-w-[260px] mx-auto h-auto"
+            />
+          </div>
+          <div className="md:col-span-3 text-center md:text-left space-y-4">
+            <p className="text-sm font-semibold tracking-widest uppercase text-red-600">
+              Entre todos los alumnos
+            </p>
+            <h1 className="text-3xl md:text-4xl font-bold leading-tight">
+              Un regalo para Sergio Cala
+            </h1>
+            <p className="text-lg text-gray-600">
+              Todo el año nos enseñó, nos corrigió y nos empujó a dar un poco más.
+              Le queremos devolver algo de eso con un regalo de todos, que le
+              vamos a entregar en la <strong>fiesta de fin de año</strong>.
+              ¡Sumate!
+            </p>
+          </div>
+        </div>
+
+        {/* Total recaudado */}
+        <div className="rounded-2xl border shadow-sm p-8 text-center bg-gradient-to-br from-white to-red-50">
+          <p className="text-sm font-semibold uppercase tracking-widest text-gray-500">
+            Llevamos recaudado
+          </p>
+          <p className="text-5xl md:text-6xl font-extrabold text-red-600 mt-2">
+            {d ? fmt(d.total) : "$ —"}
+          </p>
+          <p className="text-gray-600 mt-2">
+            {error
+              ? "No se pudo cargar el total. Probá de nuevo en un rato."
+              : !d
+              ? "Cargando…"
+              : d.cantidad === 1
+              ? "1 aporte hasta ahora"
+              : `${d.cantidad} aportes hasta ahora`}
+          </p>
+          {d && d.meta > 0 && (
+            <div className="mt-6 text-left">
+              <div className="h-3 rounded-full bg-gray-200 overflow-hidden">
+                <div
+                  className="h-full bg-red-600 rounded-full transition-all duration-1000"
+                  style={{ width: `${barra}%` }}
+                />
+              </div>
+              <p className="text-sm text-gray-500 mt-2">
+                {Math.min(100, Math.round((d.total * 100) / d.meta))}% de la meta de {fmt(d.meta)}
+              </p>
+            </div>
+          )}
+        </div>
+
+        {/* Cuota */}
+        <div className="rounded-2xl border shadow-sm p-6 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <span className="text-4xl font-extrabold text-red-600 whitespace-nowrap">{fmt(cuota)}</span>
+          <span className="text-gray-700">
+            es lo que pone cada uno. Si sos de los que dicen “ya fue, después lo
+            hago”: este es el momento 😉
+          </span>
+        </div>
+
+        {/* Cómo aportar */}
+        <div className="rounded-2xl border shadow-sm p-6">
+          <h2 className="text-xl font-semibold text-red-700 mb-4">Cómo aportar</h2>
+          <ol className="space-y-4">
+            <li className="flex gap-4">
+              <span className="shrink-0 w-8 h-8 rounded-full bg-red-600 text-white grid place-items-center font-bold">1</span>
+              <div>
+                {d?.alias ? (
+                  <>
+                    Transferí <strong>{fmt(cuota)}</strong> a este alias:
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <code className="px-3 py-1.5 rounded-lg bg-gray-100 border font-mono">{d.alias}</code>
+                      <button
+                        onClick={copiar}
+                        className="px-3 py-1.5 rounded-lg border hover:bg-gray-50 text-sm"
+                      >
+                        {copiado ? "¡Copiado!" : "Copiar"}
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <>Coordiná el pago con <strong>Mariano Gramuglia</strong>.</>
+                )}
+              </div>
+            </li>
+            <li className="flex gap-4">
+              <span className="shrink-0 w-8 h-8 rounded-full bg-red-600 text-white grid place-items-center font-bold">2</span>
+              <div>Avisale a Mariano cuando lo hayas hecho, así queda registrado.</div>
+            </li>
+            <li className="flex gap-4">
+              <span className="shrink-0 w-8 h-8 rounded-full bg-red-600 text-white grid place-items-center font-bold">3</span>
+              <div>Mirá cómo crece el total en esta página. El regalo se entrega en la fiesta de fin de año.</div>
+            </li>
+          </ol>
+        </div>
+
+        <div className="text-center space-y-2">
+          <p className="italic text-gray-500">
+            Cortesía, integridad, perseverancia, autocontrol y espíritu indomable.
+            <br />Y también gratitud. 🥋
+          </p>
+          <p className="text-sm text-gray-400">
+            Los aportes son anónimos: acá solo se ve el total. ¡Y es sorpresa, no le cuentes al profe!
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
