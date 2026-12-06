@@ -124,7 +124,9 @@ export default function RegaloAdminPage() {
   const whatsapp = () => {
     const txt = `🥋 ¡Hola! Entre todos le vamos a hacer un regalo a Sergio Cala y se lo entregamos en la fiesta de fin de año. Ponemos ${fmt(
       d?.cuota ?? 8000
-    )} cada uno. Acá podés ver cómo pagar y cuánto llevamos juntado: ${linkPublico()}`;
+    )} cada uno: transferencia a mi alias de Mercado Pago ${
+      d?.alias || "mdgramuglia.mp"
+    } o en efectivo en la clase. Acá podés ver cuánto llevamos juntado: ${linkPublico()}`;
     window.open("https://wa.me/?text=" + encodeURIComponent(txt), "_blank");
   };
 

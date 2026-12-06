@@ -118,27 +118,41 @@ export default function RegaloPage() {
             <li className="flex gap-4">
               <span className="shrink-0 w-8 h-8 rounded-full bg-red-600 text-white grid place-items-center font-bold">1</span>
               <div>
-                {d?.alias ? (
-                  <>
-                    Transferí <strong>{fmt(cuota)}</strong> a este alias:
-                    <div className="mt-2 flex flex-wrap items-center gap-2">
-                      <code className="px-3 py-1.5 rounded-lg bg-gray-100 border font-mono">{d.alias}</code>
-                      <button
-                        onClick={copiar}
-                        className="px-3 py-1.5 rounded-lg border hover:bg-gray-50 text-sm"
-                      >
-                        {copiado ? "¡Copiado!" : "Copiar"}
-                      </button>
-                    </div>
-                  </>
-                ) : (
-                  <>Coordiná el pago con <strong>Mariano Gramuglia</strong>.</>
-                )}
+                Poné tus <strong>{fmt(cuota)}</strong> de una de estas dos formas:
+                <div className="mt-3 grid sm:grid-cols-2 gap-3">
+                  <div className="rounded-xl border p-4">
+                    <p className="font-semibold">💸 Transferencia</p>
+                    {d?.alias ? (
+                      <>
+                        <p className="text-sm text-gray-600 mt-1">
+                          Alias de Mercado Pago de Mariano Gramuglia:
+                        </p>
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          <code className="px-3 py-1.5 rounded-lg bg-gray-100 border font-mono">{d.alias}</code>
+                          <button
+                            onClick={copiar}
+                            className="px-3 py-1.5 rounded-lg border hover:bg-gray-50 text-sm"
+                          >
+                            {copiado ? "¡Copiado!" : "Copiar"}
+                          </button>
+                        </div>
+                      </>
+                    ) : (
+                      <p className="text-sm text-gray-600 mt-1">Pedile el alias a Mariano Gramuglia.</p>
+                    )}
+                  </div>
+                  <div className="rounded-xl border p-4">
+                    <p className="font-semibold">💵 Efectivo</p>
+                    <p className="text-sm text-gray-600 mt-1">
+                      Dáselo a <strong>Mariano Gramuglia</strong> en la clase.
+                    </p>
+                  </div>
+                </div>
               </div>
             </li>
             <li className="flex gap-4">
               <span className="shrink-0 w-8 h-8 rounded-full bg-red-600 text-white grid place-items-center font-bold">2</span>
-              <div>Avisale a Mariano cuando lo hayas hecho, así queda registrado.</div>
+              <div>Si transferiste, avisale a Mariano así queda registrado.</div>
             </li>
             <li className="flex gap-4">
               <span className="shrink-0 w-8 h-8 rounded-full bg-red-600 text-white grid place-items-center font-bold">3</span>
